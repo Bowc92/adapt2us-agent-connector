@@ -1,0 +1,35 @@
+{
+  "name": "adapt2us-agent-connector",
+  "version": "0.1.0",
+  "description": "Minimal zero-dependency agent tool registry: register tools, list model-ready definitions, call by name.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Christopher Bowers / ADAPT2US",
+  "homepage": "https://adapt2us.com",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "agent",
+    "tools",
+    "llm",
+    "registry",
+    "connector"
+  ],
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bowc92/adapt2us-agent-connector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bowc92/adapt2us-agent-connector/issues"
+  }
+}
