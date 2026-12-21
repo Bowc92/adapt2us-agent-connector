@@ -2,7 +2,9 @@
 
 A minimal, zero-dependency agent tool registry for Node 18+. Register
 tools once, list them in a model-ready shape, call them by name — drop it
-into any agent loop without adopting a framework.
+into any agent loop without adopting a framework. Import tools from an
+OpenAPI document (read-only by default) and export definitions for MCP,
+OpenAI/ChatGPT, or Anthropic/Claude.
 
 ```js
 const { ToolRegistry } = require('adapt2us-agent-connector');
@@ -28,6 +30,28 @@ tools.definitions();
 
 await tools.call('search_verses', { query: 'love' }, { user: 'chris' });
 ```
+
+## OpenAPI import (safe by default)
+
+```js
+const { ToolRegistry, registerOpenAPI, mcpServerManifest } =
+  require('adapt2us-agent-connector');
+
+const tools = new ToolRegistry();
+registerOpenAPI(tools, openapiDocument); // GET operations only;
+  // deprecated skipped; writes need { readOnly: false } and are
+  // annotated destructiveHint:true so clients can ask first.
+
+tools.toMCPTools();       // MCP tools/list shape (+ annotations)
+tools.toOpenAITools();    // OpenAI / ChatGPT function calling
+tools.toAnthropicTools(); // Anthropic / Claude tool use
+
+mcpServerManifest({ name: 'io.github.You/your-mcp', version: '0.2.0',
+  packageName: 'your-mcp', description: '...',
+  repositoryUrl: 'https://github.com/You/your-mcp' }); // server.json
+```
+
+Handlers never send credentials unless you pass `headers` explicitly.
 
 ## Behavior
 
