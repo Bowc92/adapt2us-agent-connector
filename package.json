@@ -1,7 +1,7 @@
 {
   "name": "adapt2us-agent-connector",
-  "version": "0.1.0",
-  "description": "Minimal zero-dependency agent tool registry: register tools, list model-ready definitions, call by name.",
+  "version": "0.2.0",
+  "description": "Minimal zero-dependency agent tool registry with OpenAPI import and MCP/OpenAI/Anthropic tool formats: register tools, list definitions, call by name.",
   "main": "index.js",
   "license": "MIT",
   "author": "Christopher Bowers / ADAPT2US",
@@ -17,13 +17,18 @@
     "tools",
     "llm",
     "registry",
-    "connector"
+    "connector",
+    "mcp",
+    "openapi",
+    "anthropic",
+    "openai"
   ],
   "files": [
     "index.js",
     "README.md",
     "LICENSE",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
   ],
   "repository": {
     "type": "git",
